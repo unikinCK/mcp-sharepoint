@@ -1,4 +1,4 @@
-# IT-Leitfaden: Berechtigungen, App-Registrierung, Sites
+# Einrichtungsleitfaden: Berechtigungen, App-Registrierung, Sites
 
 Dieses Dokument richtet sich an die IT (Entra ID und SharePoint). Es erklärt,
 welche Rechte der SharePoint-Dienst bekommt und was sie

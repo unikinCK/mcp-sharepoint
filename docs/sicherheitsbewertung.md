@@ -10,7 +10,7 @@ eine echte Client-App steht noch aus (siehe „Vor dem Go-Live“).
 |---|---|---|
 | Fremde oder gefälschte Tokens | Signatur (JWKS, RS256 fest), `iss`/`tid`-Allowlist, `aud`, `exp`/`nbf`, `scp`, optional App-Rolle/Gruppe, `azp` = Client-App | `tests/test_auth.py` (15 Fehlerfälle → 401) |
 | Token-Passthrough / Confused Deputy | Graph-Tokens (Audience oder `nonce`-Header) werden abgelehnt; das MCP-Token dient nur als OBO-Assertion | `test_incoming_token_is_never_sent_to_graph` |
-| Rechteausweitung | ausschließlich delegierte Graph-Rechte (Erklärung im [IT-Leitfaden](it-leitfaden.md#2-berechtigungen-im-detail)); SharePoint trimmt nach den Rechten des Nutzers | `tests/test_permissions.py` (Nutzer A/B) |
+| Rechteausweitung | ausschließlich delegierte Graph-Rechte (Erklärung im [Einrichtungsleitfaden](einrichtung.md#2-berechtigungen-im-detail)); SharePoint trimmt nach den Rechten des Nutzers | `tests/test_permissions.py` (Nutzer A/B) |
 | Token-Diebstahl aus dem Cache | AES-256-GCM, Cache-Schlüssel als AAD, Schlüssel gehasht (kein `oid` im Klartext), TTL < Ablauf | `tests/test_token_cache.py` |
 | Cache-Verwechslung zwischen Nutzern | Schlüssel `tid+oid+scopes`; umkopierte Einträge lassen sich nicht entschlüsseln | `test_copied_ciphertext_does_not_decrypt_under_other_key` |
 | SSRF | Graph-Pfade nur relativ; Hosts per Allowlist auch bei Redirects; Cursor sind nur `$skiptoken`, nie URLs | `tests/test_graph.py`, `tests/test_security.py` |
@@ -36,14 +36,14 @@ Nach Priorität sortiert.
    *delegierte* Rechte unbedenklich: Es gilt die Schnittmenge mit den Rechten
    der Person. Als *Anwendungsberechtigung* mit Admin-Consent könnte jeder mit
    dem Zertifikat den gesamten Tenant lesen. Kontrolle nach jeder Änderung an
-   der App: [IT-Leitfaden 3.4](it-leitfaden.md#34-kontrolle-der-rechte).
+   der App: [Einrichtungsleitfaden 3.4](einrichtung.md#34-kontrolle-der-rechte).
 2. **Erkennung der Sensitivity Labels ist nicht gegen einen echten Tenant
    verifiziert (hoch).** Gelesen werden die SharePoint-Felder `_DisplayName`
    und `_IpLabelId` über `…/listItem?$expand=fields(…)`. Schlägt der Abruf
    fehl, wird blockiert. Liefert Graph die Felder dagegen einfach nicht mit,
    gilt die Datei als „ohne Label“ und wird ausgeliefert. Dateien tragen
    immer ein **Unterlabel**: Verlässlich ist die Sperre nur, wenn die GUIDs
-   aller Unterlabels eingetragen sind ([IT-Leitfaden 5](it-leitfaden.md#5-vertraulichkeitslabels-sperren));
+   aller Unterlabels eingetragen sind ([Einrichtungsleitfaden 5](einrichtung.md#5-vertraulichkeitslabels-sperren));
    Namen werden nur hilfsweise erkannt. Vor dem Go-Live mit einer Testdatei
    je gesperrtem **Unterlabel** prüfen, im Inhalt und im Such-Snippet. Bei
    Lücken ist eine Abfrage über `extractSensitivityLabels` bzw. die
@@ -71,7 +71,7 @@ Nach Priorität sortiert.
    sechs Tools. Begrenzt auf die Rechte der Person. Gegenmaßnahmen:
    Zertifikat im Key Vault und rotieren, internes Netz, Überwachung der
    Entra-Anmeldeprotokolle, Notfall-Widerruf
-   ([IT-Leitfaden 2.6 und 7](it-leitfaden.md#26-restrisiko-kompromittierung-des-dienstes)).
+   ([Einrichtungsleitfaden 2.6 und 7](einrichtung.md#26-restrisiko-kompromittierung-des-dienstes)).
 6. **Oversharing wird durch den Assistenten leichter auffindbar (mittel).**
    Die Suche ist security-trimmed: Jeder findet nur, was er öffnen darf. Ist
    eine Datei aber per „Personen in der Organisation“-Link oder für „Jeder

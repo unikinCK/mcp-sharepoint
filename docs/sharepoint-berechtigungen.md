@@ -5,7 +5,7 @@ läuft mit den SharePoint-Rechten der angemeldeten Person
 (`Sites.Read.All`/`Files.Read.All` delegiert, Schnittmenge mit den
 Nutzerrechten). Für die Unternehmens-Sites reicht das, weil sie in SharePoint
 für „Alle Mitarbeitenden“ lesbar sind. Die delegierten Rechte erklärt der
-[IT-Leitfaden](it-leitfaden.md#2-berechtigungen-im-detail).
+[Einrichtungsleitfaden](einrichtung.md#2-berechtigungen-im-detail).
 
 Diese Anleitung gilt nur, wenn ein App-only-Zugriff **zwingend** nötig ist,
 etwa weil die Sites nicht für alle Mitarbeitenden freigegeben werden können.

@@ -38,7 +38,7 @@ durchführen.
 
 Weitere Dokumente:
 
-- **[IT-Leitfaden: Berechtigungen, App-Registrierung, Sites einbinden](docs/it-leitfaden.md)**
+- **[Einrichtungsleitfaden: Berechtigungen, App-Registrierung, Sites einbinden](docs/einrichtung.md)**
 - [Sicherheitsbewertung: offene Risiken und Annahmen](docs/sicherheitsbewertung.md)
 - [Lasttest: 100 parallele Nutzer](docs/lasttest.md)
 - [Optional: App-only mit `Sites.Selected`](docs/sharepoint-berechtigungen.md)
@@ -48,7 +48,7 @@ Weitere Dokumente:
 
 App-Registrierung, Berechtigungen (`Sites.Read.All`/`Files.Read.All`
 **delegiert**) und die Einbindung bestehender Sites beschreibt der
-**[IT-Leitfaden](docs/it-leitfaden.md)**. Die IT übergibt danach die Werte
+**[Einrichtungsleitfaden](docs/einrichtung.md)**. Die IT übergibt danach die Werte
 aus dessen Abschnitt 6.
 
 ## 2. Konfiguration
@@ -106,7 +106,7 @@ Secrets kommen als Datei aus dem Secret Store (`CERT_PATH`,
 cp .env.example .env                       # Werte eintragen
 openssl rand -base64 32 > secrets/token-cache-key
 openssl rand -hex 32 > secrets/audit-hash-key
-# secrets/mcp-cert.pem: Zertifikat von der IT (IT-Leitfaden 3.5)
+# secrets/mcp-cert.pem: Zertifikat von der IT (Einrichtungsleitfaden 3.5)
 sudo chown 65532:65532 secrets/* && chmod 400 secrets/*
 docker compose up -d --build
 docker compose ps
@@ -188,7 +188,7 @@ könnten alle dortigen Container (MongoDB, Meilisearch …) den Dienst erreichen
 und Verbindungen offen halten.
 
 In `librechat.yaml` ([Vorlage](librechat.example.yaml)) `<MCP_CLIENT_ID>` durch
-die Client-ID der App „SharePoint MCP“ ersetzen (IT-Leitfaden 3.1):
+die Client-ID der App „SharePoint MCP“ ersetzen (Einrichtungsleitfaden 3.1):
 
 ```yaml
 mcpSettings:
@@ -324,9 +324,9 @@ in `search`; `list_items` und `get_file_content` sehen sie sofort.
 | Symptom | Ursache / Prüfung |
 |---|---|
 | `401` auf `tools/call` | Token fehlt oder ist ungültig: `event: auth_rejected` im Log, Feld `reason` (`audience`, `scope`, `client_app`, `tenant`, `expired` …) |
-| `reason: audience` | `requestedAccessTokenVersion` (IT-Leitfaden 3.1) bzw. `ALLOWED_AUDIENCE` prüfen; der Client muss den Scope `api://<MCP_CLIENT_ID>/Mcp.Tools.Read` anfordern (LibreChat: `obo.scopes`) |
+| `reason: audience` | `requestedAccessTokenVersion` (Einrichtungsleitfaden 3.1) bzw. `ALLOWED_AUDIENCE` prüfen; der Client muss den Scope `api://<MCP_CLIENT_ID>/Mcp.Tools.Read` anfordern (LibreChat: `obo.scopes`) |
 | `reason: client_app` | `ALLOWED_CLIENT_APP_IDS` = Client-ID der Client-App? |
-| „Admin-Consent fehlt“ | Admin Consent für `Sites.Read.All`/`Files.Read.All` (IT-Leitfaden 3.3) |
+| „Admin-Consent fehlt“ | Admin Consent für `Sites.Read.All`/`Files.Read.All` (Einrichtungsleitfaden 3.3) |
 | „Bitte neu anmelden“ | MFA/Conditional Access verlangt Interaktion: in der Client-App ab- und wieder anmelden |
 | `/readyz` → `jwks: fail` | ausgehender Zugriff auf `login.microsoftonline.com` oder `TENANT_ID` |
 | `/readyz` → `redis: fail` | `REDIS_URL`, Passwort, Netz `internal`. Bis Redis zurück ist, laufen Token-Cache und Rate-Limit pro Instanz weiter |
