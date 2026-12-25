@@ -36,7 +36,7 @@ dependencies = [
 
 [project.optional-dependencies]
 test = [
-  "fakeredis>=2.26,<3",
+  "fakeredis>=2.42.0,<3",
   "pytest>=8.2,<9",
   "pytest-asyncio>=0.24,<2",
   "respx>=0.21,<1",
