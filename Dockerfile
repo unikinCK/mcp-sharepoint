@@ -1,6 +1,6 @@
 # Build stage: same Debian release and Python minor version as the runtime image.
 # Base images are pinned by digest; Dependabot proposes updates (.github/dependabot.yml).
-FROM python:3.11-slim-bookworm@sha256:0a310eeecf4e1f5a0743f9a6520c90c88d089c903ca5fd283f501e3a805f5f89 AS build
+FROM python:3.11-slim-bookworm@sha256:239247b4474bd06f64928957080b8b3f0e6b889288c1d1c9cbe77ad489628254 AS build
 
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 # The wheels must match the runtime (distroless debian12 = Python 3.11).
