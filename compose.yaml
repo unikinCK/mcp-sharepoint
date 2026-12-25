@@ -41,7 +41,7 @@ services:
         limits: {cpus: "1.0", memory: 2g}
 
   redis:
-    image: redis:7-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499
+    image: redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
     restart: unless-stopped
     # Reiner Cache: keine Persistenz, bei Speicherdruck Einträge mit TTL verdrängen.
     command: >-
