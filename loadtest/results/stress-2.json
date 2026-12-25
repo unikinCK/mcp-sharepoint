@@ -1,0 +1,48 @@
+{
+  "users": 100,
+  "requests": 3000,
+  "errors": 0,
+  "wall_seconds": 20.89,
+  "throughput_rps": 143.6,
+  "overall": {
+    "p50_ms": 364.3,
+    "p95_ms": 2384.5,
+    "p99_ms": 3953.4,
+    "mean_ms": 608.3,
+    "max_ms": 5581.7
+  },
+  "error_samples": [],
+  "per_tool": {
+    "search": {
+      "p50_ms": 149.8,
+      "p95_ms": 2173.3,
+      "p99_ms": 3840.0,
+      "mean_ms": 528.8,
+      "max_ms": 4934.1,
+      "errors": 0
+    },
+    "get_file_content": {
+      "p50_ms": 421.3,
+      "p95_ms": 2686.0,
+      "p99_ms": 4124.6,
+      "mean_ms": 788.1,
+      "max_ms": 5581.7,
+      "errors": 0
+    },
+    "list_items": {
+      "p50_ms": 145.4,
+      "p95_ms": 2253.9,
+      "p99_ms": 3543.8,
+      "mean_ms": 508.0,
+      "max_ms": 4908.8,
+      "errors": 0
+    }
+  },
+  "setup": {
+    "mode": "separate server process (1 uvicorn worker), Graph/Entra mocked",
+    "graph_latency_ms_per_call": 80,
+    "obo_latency_ms": 150,
+    "think_ms": 0,
+    "python": "3.12.13"
+  }
+}

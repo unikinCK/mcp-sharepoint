@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Same Python version and locked packages as in the image.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install --require-hashes --no-deps -r requirements.txt
+      - run: pip install 'fakeredis>=2.26,<3' 'pytest>=8.2,<9' 'pytest-asyncio>=0.24,<2' 'respx>=0.21,<1'
+      - run: pip install --no-deps -e .
+      - run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t mcp-sharepoint .

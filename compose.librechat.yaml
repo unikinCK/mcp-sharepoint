@@ -1,0 +1,18 @@
+# Ergänzung zu compose.yaml für den Betrieb neben LibreChat:
+#   docker compose -f compose.yaml -f compose.librechat.yaml up -d --build
+# LibreChat erreicht den MCP über das Netz LIBRECHAT_NETWORK unter
+# http://mcp-sharepoint:8000/mcp, auf dem Host ist kein Port offen.
+# Empfehlung: LIBRECHAT_NETWORK auf ein eigenes Netz zeigen lassen, in dem nur der
+# LibreChat-API-Container und dieser Dienst hängen (nicht das Standardnetz von
+# LibreChat mit MongoDB, Meilisearch usw.).
+services:
+  mcp-sharepoint:
+    ports: !reset []
+    networks: !override [librechat, internal]
+    deploy:
+      replicas: 2
+
+networks:
+  librechat:
+    external: true
+    name: ${LIBRECHAT_NETWORK:-librechat_default}

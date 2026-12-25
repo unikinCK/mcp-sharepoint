@@ -1,0 +1,76 @@
+# Eigenständiger Betrieb: der MCP ist nur auf diesem Rechner erreichbar
+# (http://127.0.0.1:8000/mcp), Redis nur im internen Netz. Für Zugriff von
+# außen einen Reverse-Proxy mit TLS davorsetzen.
+# Neben LibreChat: docker compose -f compose.yaml -f compose.librechat.yaml up -d
+services:
+  mcp-sharepoint:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      CERT_PATH: /run/secrets/mcp-cert.pem
+      TOKEN_CACHE_ENCRYPTION_KEY_FILE: /run/secrets/token-cache-key
+      AUDIT_HASH_KEY_FILE: /run/secrets/audit-hash-key
+      REDIS_URL: redis://:${REDIS_PASSWORD:?REDIS_PASSWORD fehlt}@redis:6379/0
+    secrets:
+      - mcp-cert.pem
+      - token-cache-key
+      - audit-hash-key
+      # Nur mit eigener App-only-Registrierung (docs/sharepoint-berechtigungen.md):
+      # - mcp-app-only-cert.pem
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    user: "65532:65532"
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8000}:8000"
+    expose:
+      - "9464"   # Prometheus /metrics, nur intern scrapen
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks: [default, internal]
+    deploy:
+      resources:
+        # ~300 MiB Server + MAX_CONCURRENT_CONVERSIONS (3) × CONVERSION_MEMORY_MB (512)
+        # + MAX_CONCURRENT_DOWNLOADS (8) × MAX_FILE_BYTES (20 MiB).
+        # Eine Konvertierung über dem Limit scheitert im Kindprozess, nicht der Container.
+        limits: {cpus: "1.0", memory: 2g}
+
+  redis:
+    image: redis:7-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499
+    restart: unless-stopped
+    # Reiner Cache: keine Persistenz, bei Speicherdruck Einträge mit TTL verdrängen.
+    command: >-
+      redis-server --requirepass "${REDIS_PASSWORD:?REDIS_PASSWORD fehlt}"
+      --save "" --appendonly no --maxmemory 256mb --maxmemory-policy volatile-ttl
+    user: "999:999"   # redis-User des Images; Entrypoint braucht dann keine Capabilities
+    read_only: true
+    tmpfs: ["/data:uid=999,gid=999"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$${REDIS_PASSWORD}\" --no-auth-warning ping | grep PONG"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    networks: [internal]
+
+secrets:
+  mcp-cert.pem:
+    file: ./secrets/mcp-cert.pem
+  token-cache-key:
+    file: ./secrets/token-cache-key
+  audit-hash-key:
+    file: ./secrets/audit-hash-key
+  # mcp-app-only-cert.pem:
+  #   file: ./secrets/mcp-app-only-cert.pem
+
+networks:
+  internal:
+    internal: true

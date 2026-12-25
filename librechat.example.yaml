@@ -1,0 +1,17 @@
+# Ausschnitt für librechat.yaml (LibreChat ab v0.8.8).
+# <MCP_CLIENT_ID> = Application (client) ID der App "SharePoint MCP".
+mcpSettings:
+  allowedAddresses:
+    - 'mcp-sharepoint:8000'
+
+mcpServers:
+  sharepoint:
+    type: streamable-http
+    url: http://mcp-sharepoint:8000/mcp
+    title: 'SharePoint'
+    description: 'Unternehmenswissen und persönliche SharePoint/OneDrive-Inhalte (nur lesend)'
+    obo:
+      scopes: 'api://<MCP_CLIENT_ID>/Mcp.Tools.Read'
+    serverInstructions: true
+    initTimeout: 15000
+    timeout: 90000
